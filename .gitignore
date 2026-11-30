@@ -1,0 +1,89 @@
+# =========================
+# OS / Editor
+# =========================
+
+.DS_Store
+*.swp
+*.*~
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# VS Code
+.vscode/
+
+# Rider
+.idea/
+
+
+# =========================
+# .NET
+# =========================
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+
+# MSBuild logs
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+# NuGet
+nupkg/
+
+# .NET local files
+project.lock.json
+
+
+# =========================
+# Node.js
+# =========================
+
+node_modules/
+.pnp/
+.pnp.js
+
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# Python cache
+*.pyc
+
+
+# =========================
+# Environment
+# =========================
+
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+
+
+# =========================
+# Local data
+# =========================
+
+local-data/
+docker-volumes/

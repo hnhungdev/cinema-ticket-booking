@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore CinemaTicketBooking.sln
+      - name: Build
+        run: dotnet build CinemaTicketBooking.sln --no-restore --configuration Release
+      - name: Unit tests
+        run: dotnet test tests/CinemaTicketBooking.UnitTests/CinemaTicketBooking.UnitTests.csproj --no-build --configuration Release
+
+  integration-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Integration tests
+        run: dotnet test tests/CinemaTicketBooking.IntegrationTests/CinemaTicketBooking.IntegrationTests.csproj --configuration Release
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/CinemaTicketBooking.WebApp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/CinemaTicketBooking.WebApp/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
